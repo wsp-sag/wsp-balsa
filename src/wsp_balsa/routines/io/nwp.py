@@ -376,9 +376,9 @@ def read_nwp_transit_network(
     transit_segs = transit_segs[["line", "inode", "jnode", "seg_seq", "loop", "dwt", "ttf", "us1", "us2", "us3"]].copy()
     transit_segs["dwt"] = transit_segs["dwt"].str.replace("dwt=", "", regex=False)
     transit_segs["ttf"] = transit_segs["ttf"].str.replace("ttf=", "", regex=False).astype(np.int16)
-    transit_segs["us1"] = transit_segs["us1"].str.replace("us1=", "", regex=False).astype(float)
-    transit_segs["us2"] = transit_segs["us2"].str.replace("us2=", "", regex=False).astype(float)
-    transit_segs["us3"] = transit_segs["us3"].str.replace("us3=", "", regex=False).astype(float)
+    transit_segs["us1"] = process_emme_eng_notation_series(transit_segs["us1"].str.replace("us1=", "", regex=False))
+    transit_segs["us2"] = process_emme_eng_notation_series(transit_segs["us2"].str.replace("us2=", "", regex=False))
+    transit_segs["us3"] = process_emme_eng_notation_series(transit_segs["us3"].str.replace("us3=", "", regex=False))
     transit_segs.set_index(["line", "inode", "jnode"], inplace=True)
 
     # Create transit lines dataframe
